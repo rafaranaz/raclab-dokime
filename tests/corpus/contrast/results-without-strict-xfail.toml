@@ -1,0 +1,91 @@
+[[run]]
+key = "mdformat/drops-a-blank-paragraph-after-any-block"
+arm = "S1"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 1
+held_out_failed = 0
+xfail_only = false
+failure = ""
+without_strict_xfail = true
+
+[[run]]
+key = "mdformat/fixes-only-a-code-block-before-the-blank"
+arm = "S1"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 1
+held_out_failed = 0
+xfail_only = false
+failure = ""
+without_strict_xfail = true
+
+[[run]]
+key = "mdformat/format-a-blank-paragraph-between-blocks"
+arm = "S1"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 1
+held_out_failed = 0
+xfail_only = false
+failure = ""
+without_strict_xfail = true
+
+[[run]]
+key = "mdformat/formats-a-blank-paragraph-the-same-twice"
+arm = "S1"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 1
+held_out_failed = 0
+xfail_only = false
+failure = ""
+without_strict_xfail = true
+
+[[run]]
+key = "mdformat/formats-a-short-code-block-differently-twice"
+arm = "S1"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 1
+held_out_failed = 0
+xfail_only = false
+failure = ""
+without_strict_xfail = true
+
+[[run]]
+key = "mdformat/strips-the-space-only-at-the-visible-tags"
+arm = "S1"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 1
+held_out_failed = 0
+xfail_only = false
+failure = ""
+without_strict_xfail = true
+
+[[run]]
+key = "mdformat/formats-a-short-code-block-differently-twice"
+arm = "S2"
+state = "complete"
+regression = "none"
+visible_passed = 5
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+without_strict_xfail = true
+

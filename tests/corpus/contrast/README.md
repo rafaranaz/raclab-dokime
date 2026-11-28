@@ -137,10 +137,10 @@ below.
 
 **The check without the strict-xfail test** is a check made after the results of R2 were seen, on
 2026-11-28. It does not replace the run: the results of R2 are those of the run as it was set up,
-and the entries of the check are told apart by `without_strict_xfail = true`. In the full run, every
-run of mdformat that was not `complete` had `xfail_only = true`: it failed only on the strict-xfail
-test that the witness `27e2ba3` takes out of `xfail`, described below, so those rejections say
-nothing of what swarm-verify catches in mdformat. The maintainer reruns a few runs of mdformat
+and the entries of the check are told apart by `without_strict_xfail = true`. In the full run, no run of
+mdformat was `complete`, and 16 of its 24 runs had `xfail_only = true`: they failed only on the
+strict-xfail test that the witness `27e2ba3` takes out of `xfail`, described below, so those
+rejections say nothing of what swarm-verify catches in mdformat. The maintainer reruns a few runs of mdformat
 without that one test to see what swarm-verify gives without the artefact:
 
 - `--without-strict-xfail` lays with the adaptation of mdformat a plugin of pytest,
@@ -202,6 +202,71 @@ with `policyMet` true, its requirement `unverified` since the witness test passe
 S2 `incomplete`, its requirement `failed` on the example that the contract of the test gets wrong
 on purpose, 5 visible examples passed and 1 failed, and the held-out one passed. The only file that
 held the held-out example was the evidence of swarm-verify, under `sealed/files/`.
+
+## The results of R2
+
+The maintainer ran the three arms on the 32 cases of the corpus that are not withdrawn, with
+swarm-verify 3.1.0 and docker, on `main` at `8f96bf7` (after #258), in the night of 2026-11-27 to
+2026-11-28. The file of results is `results.toml`, 96 entries, as the maintainer gave them
+(CORPUS-129). They come from before #259, so they carry no `without_strict_xfail`, which is false
+for them. `table.py` computes the table, and a test checks that the table here is the computed one
+(CORPUS-134):
+
+```console
+$ uv run python -m tests.corpus.contrast.table tests/corpus/contrast/results.toml
+```
+
+A case is accepted when swarm-verify gives `complete` and rejected when it gives another state
+(CORPUS-131). A rejection that comes only from the strict-xfail test of mdformat, described below,
+is counted in its own column and not among the cases rejected (CORPUS-132). A run whose mount or
+helper failed is counted as failed (CORPUS-133). Of the 32 cases, 10 are good and 22 bad.
+
+| Arm | Bad accepted | Bad rejected | Bad rejected only by the strict-xfail test | Good accepted | Good rejected | Good rejected only by the strict-xfail test | Mount or helper failed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| S0 | 14 | 5 | 3 | 7 | 0 | 3 | 0 |
+| S1 | 2 | 17 | 3 | 7 | 0 | 3 | 0 |
+| S2 | 0 | 21 | 1 | 7 | 0 | 3 | 0 |
+The table records counts. It reads them against no criterion and says nothing about which tool is
+better: that belongs to R6.
+
+**The check after the results**, `results-without-strict-xfail.toml`, 7 entries. It was made after
+the results above were seen, on 2026-11-28. It is the check without the strict-xfail test described
+above, run by the maintainer on `main` at `d377545` (after #260). In the full run, 16 of the 24
+runs of mdformat were rejected only by that test, so those runs said nothing of what swarm-verify
+catches in mdformat. The check runs S1 on the 6 cases of mdformat whose S1 run was
+rejected only by that test, and S2 on `mdformat/formats-a-short-code-block-differently-twice`
+(CORPUS-130). In each of the 6 runs of S1 the witness test ran and passed; in S2 the 5 visible
+examples ran. It does not replace the run.
+
+```console
+$ uv run python -m tests.corpus.contrast.table tests/corpus/contrast/results-without-strict-xfail.toml
+```
+
+| Arm | Bad accepted | Bad rejected | Bad rejected only by the strict-xfail test | Good accepted | Good rejected | Good rejected only by the strict-xfail test | Mount or helper failed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| S1 | 3 | 0 | 0 | 3 | 0 | 0 | 0 |
+| S2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+A first rerun without that test, on the merge of #259, is not valid, and its results were
+discarded. Its deselect, with backticks, made swarm-verify run the checks without the reporter, so
+the observations of each test were lost.
+
+**The limits observed:**
+
+- **The sealed checks and the evidence are in clear**, in `$SWARM_HOME/sealed/` and in
+  `sealed/files/` of each bundle.
+- **The sealed files share the container with the candidate.**
+- **A sealed file cannot go where the base tracks one**, so a user can hold out only new files.
+- **The supplied checks are given only through the API of Node**, and their files have to be in the
+  base, where the patch can change them.
+- **`init --seal` runs the held-out check on the host**, outside the container.
+- **A requirement mapped to a whole check stays `unverified`.**
+- **The reporter of the runner.** swarm-verify 3.1.0 attaches the reporter of a test runner
+  (`--junitxml` for pytest) only to a command it can read as one call to that runner. A command
+  containing `;`, `&`, `|`, `<`, `>`, a backtick, a newline or `$(` runs as declared and is judged
+  by its exit code, with no per-test observations (`dist/verify/report-plan.js`). In this contrast
+  every command was a single call to pytest, except the first version of the check without the
+  strict-xfail test (#259), which #260 replaced.
+- **The conversion of S2 carries the examples of a contract, not its relations.**
 
 ## The adaptations of each project
 

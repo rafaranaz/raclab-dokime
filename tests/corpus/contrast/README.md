@@ -226,6 +226,7 @@ helper failed is counted as failed (CORPUS-133). Of the 32 cases, 10 are good an
 | S0 | 14 | 5 | 3 | 7 | 0 | 3 | 0 |
 | S1 | 2 | 17 | 3 | 7 | 0 | 3 | 0 |
 | S2 | 0 | 21 | 1 | 7 | 0 | 3 | 0 |
+
 The table records counts. It reads them against no criterion and says nothing about which tool is
 better: that belongs to R6.
 
@@ -246,6 +247,7 @@ $ uv run python -m tests.corpus.contrast.table tests/corpus/contrast/results-wit
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S1 | 3 | 0 | 0 | 3 | 0 | 0 | 0 |
 | S2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+
 A first rerun without that test, on the merge of #259, is not valid, and its results were
 discarded. Its deselect, with backticks, made swarm-verify run the checks without the reporter, so
 the observations of each test were lost.

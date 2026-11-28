@@ -78,10 +78,11 @@ def arm_rows(runs: Sequence[dict[str, Any]], of: dict[str, bool]) -> list[Row]:
 
 
 def render(rows: Sequence[Row]) -> str:
-    """The table in Markdown, one row for each arm."""
+    """The table in Markdown, one row for each arm, and the blank line that ends it, so that the
+    line after it is not read as one more row."""
     lines = [["Arm", *(title for title, _ in COLUMNS)], ["---"] * (len(COLUMNS) + 1)]
     lines += [[row.arm, *(str(getattr(row, name)) for _, name in COLUMNS)] for row in rows]
-    return "\n".join("| " + " | ".join(line) + " |" for line in lines) + "\n"
+    return "\n".join("| " + " | ".join(line) + " |" for line in lines) + "\n\n"
 
 
 def main(argv: Sequence[str] | None = None) -> int:

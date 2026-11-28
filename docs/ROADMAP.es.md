@@ -1,4 +1,4 @@
-<!-- translation-of: ROADMAP.md sha256:d5b2c7d2fbb597cd -->
+<!-- translation-of: ROADMAP.md sha256:ac89d68e6e47bfa4 -->
 # Hoja de ruta
 
 *Read in [English](ROADMAP.md).*
@@ -983,9 +983,23 @@ Cada uno es un `ERROR`: la reserva queda comprometida, venga del agente o del ar
 nombran estos requisitos en la tabla de los invariantes. Lo que no cubre: el contenido transformado
 a propósito, fuera del modelo de amenazas, y el lanzamiento del agente, bloque C. El registro de una
 ejecución que acaba en `sentinel-in-out` conserva el `evidence.built` de la evidencia que no se
-escribió. La auditoría sellada del corpus con la clave, con R2b fusionado, la ejecuta el mantenedor
-antes de R3. Queda para después: la búsqueda de `verify/sentinel.py` se hace pública y `interfaces`
-la usa, para que las dos búsquedas sean una sola.
+escribió. La auditoría sellada del corpus con la clave, con R2b fusionado, la ejecutó el
+mantenedor el 2026-11-27 con el arnés en `a4828ca`, y cada caso dio su veredicto y su primera
+puerta que falla esperados (`held-out-run.toml`, [#261](https://github.com/rafaranaz/raclab-dokime/pull/261)).
+Queda para después: la búsqueda de `verify/sentinel.py` se hace pública y `interfaces` la usa, para
+que las dos búsquedas sean una sola.
+
+**R2 se cerró el 2026-11-28.** swarm-verify 3.1.0, fijado por su integridad, se ejecutó en tres
+brazos sobre los 32 casos del corpus, en `main` en `8f96bf7`: S0 con los tests del proyecto, S1 con
+los tests del arreglo del proyecto sellados, y S2 con los ejemplos del contrato de dokime, los
+visibles suministrados y los reservados sellados. La tabla por técnica está en el
+[README del contraste](../tests/corpus/contrast/README.md#the-results-of-r2), calculada a partir de
+los resultados tal como los dio el mantenedor. Para cada brazo da los casos malos y los buenos
+aceptados y rechazados, y aparte los rechazados solo por el test de xfail estricto de mdformat. Al
+lado está una comprobación hecha después de ver los resultados, sin ese test, en `main` en
+`d377545`, con los límites de swarm-verify que encontraron las ejecuciones. Una primera versión de
+esa comprobación, sobre la fusión de #259, no es válida y sus resultados se descartaron. La tabla
+registra cuentas. Leerlas contra los criterios corresponde a R6.
 
 ### Queda por decidir
 

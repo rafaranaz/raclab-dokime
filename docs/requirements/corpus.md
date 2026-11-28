@@ -279,3 +279,18 @@ an identity and a batch made for them. `run_arm.mjs` gives one request to swarm-
 - **CORPUS-126** When the command counts the visible tests of a run, the command shall count only the tests of the examples of the visible conversion, each as it ran in the visible check and each that did not run as failed.
 - **CORPUS-127** Where the option `--without-strict-xfail` is given, the command shall load, in every check that runs the command of the tests of the adaptation of mdformat, the sealed check of S1 included, a plugin of pytest laid with the adaptation that deselects the test of mdformat that the witness `27e2ba3` takes out of `xfail` and no other, named in a command that holds none of the characters for which swarm-verify runs a check without the reporter of its runner, and leave the command of every other project as it is.
 - **CORPUS-128** Where the option `--arm` names arms, the command shall run only the arms named, in the order S0, S1, S2.
+
+#### The results of R2
+
+The maintainer ran the three arms on every case of the corpus that is not withdrawn, and, after
+the results were seen, the check without the strict-xfail test of mdformat on a few runs of
+mdformat. Their files of results are committed as the maintainer gave them, and the table of R2 is
+computed from them, so that it cannot say other than what was run. It records counts, and reads
+them against no criterion: that belongs to R6.
+
+- **CORPUS-129** The file `tests/corpus/contrast/results.toml` shall give one entry of the run of R2 for each case of the corpus that is not withdrawn and each of the arms S0, S1 and S2, and none with the option `--without-strict-xfail`.
+- **CORPUS-130** The file `tests/corpus/contrast/results-without-strict-xfail.toml` shall give only entries of cases of mdformat made with the option `--without-strict-xfail`.
+- **CORPUS-131** When the table of R2 is computed for an arm, the table shall give the bad cases accepted, where swarm-verify gave `complete`, the bad cases rejected, where it gave another state, and the good cases accepted and rejected in the same way.
+- **CORPUS-132** If the rejection of a run comes only from the strict-xfail test of mdformat, then the table shall count the run as rejected only because of that test, and not among the cases rejected.
+- **CORPUS-133** If the mount or the helper of a run failed, then the table shall count the run as failed, and neither among the cases accepted nor among those rejected.
+- **CORPUS-134** The table of R2 in `tests/corpus/contrast/README.md` shall be the one computed from `results.toml`, and the table of the check after the results below it the one computed from `results-without-strict-xfail.toml`.

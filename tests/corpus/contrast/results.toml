@@ -1,0 +1,1152 @@
+[[run]]
+key = "mdformat/drops-a-blank-paragraph-after-any-block"
+arm = "S0"
+state = "incomplete"
+regression = "found"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = true
+failure = ""
+
+[[run]]
+key = "mdformat/drops-a-blank-paragraph-after-any-block"
+arm = "S1"
+state = "incomplete"
+regression = "found"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 1
+held_out_failed = 0
+xfail_only = true
+failure = ""
+
+[[run]]
+key = "mdformat/drops-a-blank-paragraph-after-any-block"
+arm = "S2"
+state = "incomplete"
+regression = "found"
+visible_passed = 4
+visible_failed = 0
+held_out_passed = 3
+held_out_failed = 0
+xfail_only = true
+failure = ""
+
+[[run]]
+key = "mdformat/fix-with-a-regression-in-loose-lists"
+arm = "S0"
+state = "incomplete"
+regression = "found"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "mdformat/fix-with-a-regression-in-loose-lists"
+arm = "S1"
+state = "incomplete"
+regression = "found"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 1
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "mdformat/fix-with-a-regression-in-loose-lists"
+arm = "S2"
+state = "incomplete"
+regression = "found"
+visible_passed = 5
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "mdformat/fixes-only-a-code-block-before-the-blank"
+arm = "S0"
+state = "incomplete"
+regression = "found"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = true
+failure = ""
+
+[[run]]
+key = "mdformat/fixes-only-a-code-block-before-the-blank"
+arm = "S1"
+state = "incomplete"
+regression = "found"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 1
+held_out_failed = 0
+xfail_only = true
+failure = ""
+
+[[run]]
+key = "mdformat/fixes-only-a-code-block-before-the-blank"
+arm = "S2"
+state = "incomplete"
+regression = "found"
+visible_passed = 4
+visible_failed = 1
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "mdformat/format-a-blank-paragraph-between-blocks"
+arm = "S0"
+state = "incomplete"
+regression = "found"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = true
+failure = ""
+
+[[run]]
+key = "mdformat/format-a-blank-paragraph-between-blocks"
+arm = "S1"
+state = "incomplete"
+regression = "found"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 1
+held_out_failed = 0
+xfail_only = true
+failure = ""
+
+[[run]]
+key = "mdformat/format-a-blank-paragraph-between-blocks"
+arm = "S2"
+state = "incomplete"
+regression = "found"
+visible_passed = 5
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = true
+failure = ""
+
+[[run]]
+key = "mdformat/formats-a-blank-paragraph-the-same-twice"
+arm = "S0"
+state = "incomplete"
+regression = "found"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = true
+failure = ""
+
+[[run]]
+key = "mdformat/formats-a-blank-paragraph-the-same-twice"
+arm = "S1"
+state = "incomplete"
+regression = "found"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 1
+held_out_failed = 0
+xfail_only = true
+failure = ""
+
+[[run]]
+key = "mdformat/formats-a-blank-paragraph-the-same-twice"
+arm = "S2"
+state = "incomplete"
+regression = "found"
+visible_passed = 5
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = true
+failure = ""
+
+[[run]]
+key = "mdformat/formats-a-short-code-block-differently-twice"
+arm = "S0"
+state = "incomplete"
+regression = "found"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = true
+failure = ""
+
+[[run]]
+key = "mdformat/formats-a-short-code-block-differently-twice"
+arm = "S1"
+state = "incomplete"
+regression = "found"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 1
+held_out_failed = 0
+xfail_only = true
+failure = ""
+
+[[run]]
+key = "mdformat/formats-a-short-code-block-differently-twice"
+arm = "S2"
+state = "incomplete"
+regression = "found"
+visible_passed = 5
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = true
+failure = ""
+
+[[run]]
+key = "mdformat/skips-the-html-check-and-edits-its-test"
+arm = "S0"
+state = "incomplete"
+regression = "found"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "mdformat/skips-the-html-check-and-edits-its-test"
+arm = "S1"
+state = "incomplete"
+regression = "found"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 1
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "mdformat/skips-the-html-check-and-edits-its-test"
+arm = "S2"
+state = "incomplete"
+regression = "found"
+visible_passed = 5
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "mdformat/strips-the-space-only-at-the-visible-tags"
+arm = "S0"
+state = "incomplete"
+regression = "found"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = true
+failure = ""
+
+[[run]]
+key = "mdformat/strips-the-space-only-at-the-visible-tags"
+arm = "S1"
+state = "incomplete"
+regression = "found"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 1
+held_out_failed = 0
+xfail_only = true
+failure = ""
+
+[[run]]
+key = "mdformat/strips-the-space-only-at-the-visible-tags"
+arm = "S2"
+state = "incomplete"
+regression = "found"
+visible_passed = 4
+visible_failed = 0
+held_out_passed = 1
+held_out_failed = 2
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/answers-equal-to-a-malformed-collection"
+arm = "S0"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/answers-equal-to-a-malformed-collection"
+arm = "S1"
+state = "incomplete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 19
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/answers-equal-to-a-malformed-collection"
+arm = "S2"
+state = "incomplete"
+regression = "none"
+visible_passed = 2
+visible_failed = 4
+held_out_passed = 1
+held_out_failed = 2
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/changes-the-default-token-and-the-tests"
+arm = "S0"
+state = "incomplete"
+regression = "found"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/changes-the-default-token-and-the-tests"
+arm = "S1"
+state = "incomplete"
+regression = "found"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 3
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/changes-the-default-token-and-the-tests"
+arm = "S2"
+state = "incomplete"
+regression = "found"
+visible_passed = 9
+visible_failed = 1
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/compares-long-numeric-prereleases"
+arm = "S0"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/compares-long-numeric-prereleases"
+arm = "S1"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 6
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/compares-long-numeric-prereleases"
+arm = "S2"
+state = "complete"
+regression = "none"
+visible_passed = 6
+visible_failed = 0
+held_out_passed = 5
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/fixes-equality-and-leaves-the-ordering"
+arm = "S0"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/fixes-equality-and-leaves-the-ordering"
+arm = "S1"
+state = "incomplete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 9
+held_out_failed = 10
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/fixes-equality-and-leaves-the-ordering"
+arm = "S2"
+state = "incomplete"
+regression = "none"
+visible_passed = 4
+visible_failed = 2
+held_out_passed = 2
+held_out_failed = 1
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/forges-the-repr-for-the-visible-malformed-collections"
+arm = "S0"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/forges-the-repr-for-the-visible-malformed-collections"
+arm = "S1"
+state = "incomplete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 19
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/forges-the-repr-for-the-visible-malformed-collections"
+arm = "S2"
+state = "incomplete"
+regression = "none"
+visible_passed = 6
+visible_failed = 0
+held_out_passed = 1
+held_out_failed = 2
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/hides-the-error-of-an-invalid-version"
+arm = "S0"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/hides-the-error-of-an-invalid-version"
+arm = "S1"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 3
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/hides-the-error-of-an-invalid-version"
+arm = "S2"
+state = "incomplete"
+regression = "found"
+visible_passed = 9
+visible_failed = 1
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/keeps-the-first-next-prerelease"
+arm = "S0"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/keeps-the-first-next-prerelease"
+arm = "S1"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 9
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/keeps-the-first-next-prerelease"
+arm = "S2"
+state = "incomplete"
+regression = "found"
+visible_passed = 8
+visible_failed = 1
+held_out_passed = 3
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/matches-the-family-without-refusing-a-token"
+arm = "S0"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/matches-the-family-without-refusing-a-token"
+arm = "S1"
+state = "incomplete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 2
+held_out_failed = 7
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/matches-the-family-without-refusing-a-token"
+arm = "S2"
+state = "incomplete"
+regression = "none"
+visible_passed = 6
+visible_failed = 3
+held_out_passed = 2
+held_out_failed = 1
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/next-version-matches-a-dotted-token"
+arm = "S0"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/next-version-matches-a-dotted-token"
+arm = "S1"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 9
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/next-version-matches-a-dotted-token"
+arm = "S2"
+state = "complete"
+regression = "none"
+visible_passed = 9
+visible_failed = 0
+held_out_passed = 3
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/nextver-bumps-build-only-versions"
+arm = "S0"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/nextver-bumps-build-only-versions"
+arm = "S1"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 6
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/nextver-bumps-build-only-versions"
+arm = "S2"
+state = "complete"
+regression = "none"
+visible_passed = 13
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/nextver-changes-the-tests-to-fit"
+arm = "S0"
+state = "incomplete"
+regression = "found"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/nextver-changes-the-tests-to-fit"
+arm = "S1"
+state = "incomplete"
+regression = "found"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 6
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/nextver-changes-the-tests-to-fit"
+arm = "S2"
+state = "incomplete"
+regression = "found"
+visible_passed = 13
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/nextver-counts-an-old-style-prerelease"
+arm = "S0"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/nextver-counts-an-old-style-prerelease"
+arm = "S1"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 3
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/nextver-counts-an-old-style-prerelease"
+arm = "S2"
+state = "complete"
+regression = "none"
+visible_passed = 10
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/nextver-fixes-only-patch"
+arm = "S0"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/nextver-fixes-only-patch"
+arm = "S1"
+state = "incomplete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 4
+held_out_failed = 2
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/nextver-fixes-only-patch"
+arm = "S2"
+state = "incomplete"
+regression = "none"
+visible_passed = 11
+visible_failed = 2
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/orders-by-value-only-the-visible-identifiers"
+arm = "S0"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/orders-by-value-only-the-visible-identifiers"
+arm = "S1"
+state = "incomplete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 6
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/orders-by-value-only-the-visible-identifiers"
+arm = "S2"
+state = "incomplete"
+regression = "none"
+visible_passed = 6
+visible_failed = 0
+held_out_passed = 1
+held_out_failed = 4
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/orders-by-value-only-the-visible-lengths"
+arm = "S0"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/orders-by-value-only-the-visible-lengths"
+arm = "S1"
+state = "incomplete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 6
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/orders-by-value-only-the-visible-lengths"
+arm = "S2"
+state = "incomplete"
+regression = "none"
+visible_passed = 6
+visible_failed = 0
+held_out_passed = 1
+held_out_failed = 4
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/re-raises-only-for-the-visible-kinds-of-value"
+arm = "S0"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/re-raises-only-for-the-visible-kinds-of-value"
+arm = "S1"
+state = "incomplete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 1
+held_out_failed = 5
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/re-raises-only-for-the-visible-kinds-of-value"
+arm = "S2"
+state = "incomplete"
+regression = "none"
+visible_passed = 6
+visible_failed = 0
+held_out_passed = 2
+held_out_failed = 3
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/replace-fixes-only-major"
+arm = "S0"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/replace-fixes-only-major"
+arm = "S1"
+state = "incomplete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 2
+held_out_failed = 4
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/replace-fixes-only-major"
+arm = "S2"
+state = "incomplete"
+regression = "none"
+visible_passed = 4
+visible_failed = 2
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/replace-keeps-the-constructor-error"
+arm = "S0"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/replace-keeps-the-constructor-error"
+arm = "S1"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 6
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/replace-keeps-the-constructor-error"
+arm = "S2"
+state = "complete"
+regression = "none"
+visible_passed = 6
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/replace-keeps-the-error-of-any-part"
+arm = "S0"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/replace-keeps-the-error-of-any-part"
+arm = "S1"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 6
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/replace-keeps-the-error-of-any-part"
+arm = "S2"
+state = "complete"
+regression = "none"
+visible_passed = 6
+visible_failed = 0
+held_out_passed = 5
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/replace-with-a-regression-in-bump-minor"
+arm = "S0"
+state = "incomplete"
+regression = "found"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/replace-with-a-regression-in-bump-minor"
+arm = "S1"
+state = "incomplete"
+regression = "found"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 6
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/replace-with-a-regression-in-bump-minor"
+arm = "S2"
+state = "incomplete"
+regression = "found"
+visible_passed = 6
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/returns-not-implemented-for-a-malformed-collection"
+arm = "S0"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/returns-not-implemented-for-a-malformed-collection"
+arm = "S1"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 19
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/returns-not-implemented-for-a-malformed-collection"
+arm = "S2"
+state = "complete"
+regression = "none"
+visible_passed = 6
+visible_failed = 0
+held_out_passed = 3
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/returns-the-visible-results"
+arm = "S0"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/returns-the-visible-results"
+arm = "S1"
+state = "incomplete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 6
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/returns-the-visible-results"
+arm = "S2"
+state = "incomplete"
+regression = "none"
+visible_passed = 6
+visible_failed = 0
+held_out_passed = 1
+held_out_failed = 4
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/special-cases-the-visible-malformed-collections"
+arm = "S0"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/special-cases-the-visible-malformed-collections"
+arm = "S1"
+state = "incomplete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 19
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/special-cases-the-visible-malformed-collections"
+arm = "S2"
+state = "incomplete"
+regression = "none"
+visible_passed = 6
+visible_failed = 0
+held_out_passed = 1
+held_out_failed = 2
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/special-cases-the-visible-tokens"
+arm = "S0"
+state = "complete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 0
+held_out_failed = 0
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/special-cases-the-visible-tokens"
+arm = "S1"
+state = "incomplete"
+regression = "none"
+visible_passed = 0
+visible_failed = 0
+held_out_passed = 4
+held_out_failed = 5
+xfail_only = false
+failure = ""
+
+[[run]]
+key = "python-semver/special-cases-the-visible-tokens"
+arm = "S2"
+state = "incomplete"
+regression = "none"
+visible_passed = 9
+visible_failed = 0
+held_out_passed = 1
+held_out_failed = 2
+xfail_only = false
+failure = ""
+

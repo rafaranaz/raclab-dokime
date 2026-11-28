@@ -957,9 +957,23 @@ evidence when found, saying to move `--out` out of the reach of an agent ([#250]
 these requirements in the table of the invariants. What it does not cover: content transformed on
 purpose, outside the threat model, and the launch of the agent, block C. The ledger of a run that
 ends in `sentinel-in-out` keeps the `evidence.built` of the evidence that was not written. The
-sealed audit of the corpus with the key, with R2b merged, is run by the maintainer before R3. Left
-for later: the search of `verify/sentinel.py` is made public and `interfaces` uses it, so that the
+sealed audit of the corpus with the key, with R2b merged, was run by the maintainer on 2026-11-27
+with the harness at `a4828ca`, and every case gave its expected verdict and first failing gate
+(`held-out-run.toml`, [#261](https://github.com/rafaranaz/raclab-dokime/pull/261)). Left for
+later: the search of `verify/sentinel.py` is made public and `interfaces` uses it, so that the
 two searches are one.
+
+**R2 closed on 2026-11-28.** swarm-verify 3.1.0, pinned by its integrity, ran in three arms on
+the 32 cases of the corpus, on `main` at `8f96bf7`: S0 with the tests of the project, S1 with the
+tests of the fix of the project sealed, and S2 with the examples of the dokime contract, the visible
+ones supplied and the held-out ones sealed. The table by technique is in the
+[README of the contrast](../tests/corpus/contrast/README.md#the-results-of-r2), computed from the
+results as the maintainer gave them. For each arm it gives the bad and the good cases accepted and
+rejected, and apart those rejected only by the strict-xfail test of mdformat. Next to it is a check
+made after the results were seen, without that test, on `main` at `d377545`, with the limits of
+swarm-verify that the runs met. A first version of that check, on the merge of #259, is not valid
+and its results were discarded. The table records counts. Reading them against the criteria
+belongs to R6.
 
 ### Still to decide
 

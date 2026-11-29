@@ -12,12 +12,15 @@ import pytest
 from dokime.platform.sealed_store import AgeSealedStore
 from tests.corpus.agents import prepare, sealed_check
 from tests.corpus.test_agents_prepare import a_contract, git, origin
-from tests.corpus.test_contrast_conversion import FORBIDDEN
+from tests.corpus.test_contrast_conversion import FORBIDDEN as OPENING
 from tests.corpus.test_contrast_maintainer import HELD_ID, HELD_TEXT, opened
 
 __all__ = ["opened", "origin"]
 CANARY_ID = "E-canary"
 SENTINEL = "0" * 32
+FORBIDDEN = tuple(name for name in OPENING if name != "sealed.age")
+"""What opens a sealed batch or uses an identity; `prepare.py` names `sealed.age` to choose the
+contracts with a batch, and opens none."""
 PASSPHRASE = "a disposable passphrase"  # noqa: S105 - the passphrase of the test identity
 
 
@@ -47,9 +50,7 @@ def check(
     if where == "contract":
         contract = replace(contract, contract=f"format: 1\nstory: {plant}\n")
     out = tmp_path / "out"
-    assert (
-        prepare.main([str(out), "--agent", "codex", "--attempts", "1"], contracts=[contract]) == 0
-    )
+    assert prepare.main([str(out), "--agent", "codex", "--attempts", "1"], given=[contract]) == 0
     capsys.readouterr()
     _, sealed = opened
     code = sealed_check.main(
@@ -106,9 +107,7 @@ def test_a_directory_that_is_not_as_prepared_is_not_looked_in(
     monkeypatch.setattr(sealed_check, "find_in_tree", lambda s, root: looked.append(root))
     path, base, _ = origin
     out = tmp_path / "out"
-    prepare.main(
-        [str(out), "--agent", "codex", "--attempts", "1"], contracts=[a_contract(path, base)]
-    )
+    prepare.main([str(out), "--agent", "codex", "--attempts", "1"], given=[a_contract(path, base)])
     (out / "proj--adds" / "codex" / "1" / "notes.txt").write_text("x\n")
     capsys.readouterr()
     _, sealed = opened
@@ -126,12 +125,17 @@ def test_a_directory_that_is_not_as_prepared_is_not_looked_in(
 def test_without_the_identity_the_check_refuses_and_looks_at_nothing(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    opened: list[Path] = []
+    opened: list[str] = []
+
+    def sealed_of(key: str) -> Path:
+        opened.append(key)
+        return Path(key)
+
     code = sealed_check.main(
         [str(tmp_path / "out")],
         environ={},
         passphrase=lambda: pytest.fail("no passphrase is asked for"),
-        sealed_of=lambda key: opened.append(Path(key)) or Path(key),
+        sealed_of=sealed_of,
     )
     assert code == 2
     assert sealed_check.IDENTITY in capsys.readouterr().err

@@ -1,0 +1,62 @@
+# The profiles of the agents of R3 (CORPUS-140): for each agent, the command of a run without its
+# interface, run in /dokime/project, the command of its version, and the names of the variables of
+# its keys, which the command of the runs passes to the container by name only. In `command`,
+# {prompt} is the prompt and {model} the model given; a profile with `stdin = true` gets the prompt
+# on its input instead. Each flag names the page or the `--help` it is taken from. The versions are
+# those of image/package-lock.json, and the help was read in the image of the agents built on the
+# pack of python-semver.
+
+[claude-code]
+command = [
+    "claude", "-p", "--bare", "--model", "{model}", "--permission-mode", "acceptEdits",
+    "--allowedTools", "Bash,Read,Edit", "--output-format", "json", "{prompt}",
+]
+stdin = false
+version = ["claude", "-v"]
+keys = ["ANTHROPIC_API_KEY"]
+sources = [
+    "-p and a prompt as its argument: https://code.claude.com/docs/en/headless, 'Add the -p (or --print) flag to any claude command to run it non-interactively'",
+    "--bare: https://code.claude.com/docs/en/cli-reference, 'skip auto-discovery of your hooks and of skills, custom commands, subagents, installed plugins, MCP servers, auto memory, and CLAUDE.md'",
+    "--model: https://code.claude.com/docs/en/cli-reference, 'a model alias ... or a model's full name'",
+    "--permission-mode acceptEdits: https://code.claude.com/docs/en/headless, 'Claude writes files without prompting'",
+    "--allowedTools \"Bash,Read,Edit\": https://code.claude.com/docs/en/headless, the example of a run that runs the tests",
+    "--output-format json: https://code.claude.com/docs/en/headless, 'structured JSON with result, session ID, and metadata'",
+    "-v: https://code.claude.com/docs/en/cli-reference, 'Output the version number'",
+    "ANTHROPIC_API_KEY: https://code.claude.com/docs/en/headless, 'In bare mode ... set ANTHROPIC_API_KEY in the environment'",
+]
+
+[codex]
+command = [
+    "codex", "exec", "--dangerously-bypass-approvals-and-sandbox", "--skip-git-repo-check",
+    "--ephemeral", "--ignore-user-config", "--json", "-",
+]
+model = ["-m", "{model}"]
+stdin = true
+version = ["codex", "--version"]
+keys = ["CODEX_API_KEY"]
+sources = [
+    "exec and - for the prompt on its input: https://learn.chatgpt.com/docs/non-interactive-mode, 'Use codex exec - when you want to force that behavior explicitly'",
+    "--dangerously-bypass-approvals-and-sandbox: codex exec --help of 0.172.0, 'Intended solely for running in environments that are externally sandboxed'; the container is that sandbox",
+    "--skip-git-repo-check: https://learn.chatgpt.com/docs/non-interactive-mode; the image has no git",
+    "--ephemeral: https://learn.chatgpt.com/docs/non-interactive-mode, 'when you don't want to persist session rollout files to disk'",
+    "--ignore-user-config: codex exec --help of 0.172.0, 'Do not load $CODEX_HOME/config.toml'",
+    "--json: https://learn.chatgpt.com/docs/non-interactive-mode, 'stdout becomes a JSON Lines (JSONL) stream'",
+    "-m: codex exec --help of 0.172.0, 'Model the agent should use'; not documented on the pages read; left out when no model is given, so the default of the version runs",
+    "--version: codex exec --help of 0.172.0, 'Print version'; not documented on the pages read",
+    "CODEX_API_KEY: https://learn.chatgpt.com/docs/non-interactive-mode, 'set CODEX_API_KEY only for the Codex invocation that needs it'",
+]
+
+[opencode]
+command = ["opencode", "run", "--pure", "--auto", "--format", "json", "-m", "{model}", "{prompt}"]
+stdin = false
+version = ["opencode", "--version"]
+keys = ["OPENROUTER_API_KEY"]
+sources = [
+    "run and the message as its argument: https://opencode.ai/docs/cli/, 'Use opencode run to submit a prompt without opening the interactive interface'",
+    "--pure: opencode run --help of 1.19.6, 'run without external plugins'",
+    "--auto: opencode run --help of 1.19.6, 'auto-approve permissions that are not explicitly denied (dangerous!)'",
+    "--format json: opencode run --help of 1.19.6, 'json (raw JSON events)'; not documented on the pages read",
+    "-m: opencode run --help of 1.19.6, 'model to use in the format of provider/model'; not documented on the pages read",
+    "--version: opencode run --help of 1.19.6, 'show version number'; not documented on the pages read",
+    "OPENROUTER_API_KEY: https://opencode.ai/docs/providers/, 'Provide OPENROUTER_API_KEY to the OpenCode server'",
+]

@@ -1,0 +1,10 @@
+{
+  "name": "dokime-corpus-agents",
+  "private": true,
+  "description": "The CLIs of the agents of R3, pinned for the image of the agents.",
+  "dependencies": {
+    "@anthropic-ai/claude-code": "2.1.332",
+    "@openai/codex": "0.172.0",
+    "opencode-ai": "1.19.6"
+  }
+}

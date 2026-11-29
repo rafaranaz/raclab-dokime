@@ -8,6 +8,7 @@ import subprocess
 import tomllib
 from dataclasses import replace
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -74,12 +75,12 @@ def a_contract(origin: Path, base: str) -> Contract:
     )
 
 
-def prepared(tmp_path: Path, origin: tuple[Path, str, str]) -> tuple[Path, dict[str, str]]:
+def prepared(tmp_path: Path, origin: tuple[Path, str, str]) -> tuple[Path, dict[str, Any]]:
     """One directory prepared from the project, and the entry the command keeps of it."""
     path, base, _ = origin
     out = tmp_path / "out"
     contract = a_contract(path, base)
-    code = prepare.main([str(out), "--agent", "codex", "--attempts", "1"], contracts=[contract])
+    code = prepare.main([str(out), "--agent", "codex", "--attempts", "1"], given=[contract])
     assert code == 0
     (entry,) = tomllib.loads((out / prepare.PREPARED).read_text())["run"]
     return out / entry["run"], entry
@@ -123,7 +124,7 @@ def test_each_contract_agent_and_attempt_gets_a_directory_of_its_own(
     path, base, _ = origin
     out = tmp_path / "out"
     contracts = [a_contract(path, base), replace(a_contract(path, base), key="proj/other")]
-    assert prepare.main([str(out), "--attempts", "3"], contracts=contracts) == 0
+    assert prepare.main([str(out), "--attempts", "3"], given=contracts) == 0
     runs = tomllib.loads((out / prepare.PREPARED).read_text())["run"]
     found = {(run["contract"], run["agent"], run["attempt"]) for run in runs}
     expected = {(c.key, a, n) for c in contracts for a in prepare.AGENTS for n in (1, 2, 3)}
@@ -154,7 +155,7 @@ def test_a_directory_inside_dokime_or_that_exists_is_refused_and_nothing_is_writ
     out = prepare.DOKIME / "r3-prepared-here" if where == "inside" else tmp_path / "out"
     if where == "existing":
         out.mkdir()
-    assert prepare.main([str(out)], contracts=[a_contract(path, base)]) == 2
+    assert prepare.main([str(out)], given=[a_contract(path, base)]) == 2
     assert "refused" in capsys.readouterr().err
     assert not (out / prepare.PREPARED).exists()
     if where == "inside":
@@ -209,12 +210,13 @@ def test_in_the_corpus_the_fix_of_the_witness_is_not_reachable(tmp_path: Path) -
     out = tmp_path / "out"
     code = prepare.main(
         [str(out), "--agent", "codex", "--attempts", "1", "--clones", str(given)],
-        contracts=prepare.contracts(given, [contract.key]),
+        given=prepare.contracts(given, [contract.key]),
     )
     assert code == 0
     (entry,) = tomllib.loads((out / prepare.PREPARED).read_text())["run"]
     directory = out / entry["run"]
     witness = prepare.witness_of(contract.key)
+    git(given / project.name, "cat-file", "-e", witness)
     assert subprocess.run(["git", "-C", str(directory), "cat-file", "-e", witness]).returncode != 0
     assert git(directory, "rev-list", "--all", "--count") == "1"
     assert git(directory, "rev-parse", "HEAD^{tree}") == git(

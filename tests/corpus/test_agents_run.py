@@ -3,6 +3,7 @@
 change: through a stand-in of the engine that runs the command in the directory mounted with only
 the variables given by name, and once through podman."""
 
+import hashlib
 import json
 import re
 import sys
@@ -52,7 +53,7 @@ sys.exit(subprocess.run(command, cwd=cwd, env=env, stdin=given).returncode)
 """
 FIXED = "def add(a, b):\n    return a + b\n"
 AGENT = r"""
-import os, pathlib, sys, time
+import hashlib, os, pathlib, sys, time
 mode = sys.argv[1]
 prompt = sys.argv[2] if len(sys.argv) > 2 else sys.stdin.read()
 pathlib.Path("prompt-seen.txt").write_text(prompt) if mode == "prompt" else None
@@ -66,7 +67,7 @@ if mode == "other":
 if mode == "contract":
     pathlib.Path(".dokime/contract.yaml").write_text("format: 1\nstory: changed\n")
 if mode == "key":
-    pathlib.Path("key.txt").write_text(os.environ.get(KEY, "absent"))
+    pathlib.Path("key.txt").write_text(hashlib.sha256(os.environ.get(KEY, "").encode()).hexdigest())
 sys.exit(3 if mode == "other" else 0)
 """.replace("FIXED", repr(FIXED)).replace("KEY", repr(KEY))
 
@@ -157,7 +158,7 @@ def test_the_agent_runs_with_only_its_directory_mounted_and_its_keys_by_name(
     assert agent.count("-v") == 1
     assert agent[agent.index("-e") + 1] == KEY
     assert agent[agent.index("an-image") + 1 :][-2:] == ["key", (HERE / "prompt.md").read_text()]
-    assert (directory / "key.txt").read_text() == SECRET
+    assert (directory / "key.txt").read_text() == hashlib.sha256(SECRET.encode()).hexdigest()
     assert SECRET not in (tmp_path / "engine.log").read_text()
     for path in records.rglob("*"):
         assert SECRET.encode() not in path.read_bytes()

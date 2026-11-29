@@ -1,0 +1,13 @@
+# The image of the agents of R3: the image of the pack of a project, given as PACK, with Node and
+# the CLIs of the agents at the versions of package-lock.json (CORPUS-141).
+ARG PACK
+# node:22.23.5-bookworm-slim, pinned by the digest of its index (ADR-0052)
+FROM docker.io/library/node@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS agents
+WORKDIR /opt/agents
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+
+FROM ${PACK}
+COPY --from=agents /usr/local/bin/node /usr/local/bin/node
+COPY --from=agents /opt/agents /opt/agents
+ENV PATH=/opt/agents/node_modules/.bin:$PATH

@@ -2,27 +2,30 @@
 # interface, run in /dokime/project, the command of its version, and the names of the variables of
 # its keys, which the command of the runs passes to the container by name only. In `command`,
 # {prompt} is the prompt and {model} the model given; a profile with `stdin = true` gets the prompt
-# on its input instead. Each flag names the page or the `--help` it is taken from. The versions are
-# those of image/package-lock.json, and the help was read in the image of the agents built on the
-# pack of python-semver.
+# on its input instead. `hosts` are the hosts of its API, the only ones that the proxy of an
+# api-only run lets through. Each flag and each host names the page or the `--help` it is taken
+# from. The versions are those of image/package-lock.json, and the help was read in the image of
+# the agents built on the pack of python-semver.
 
 [claude-code]
 command = [
-    "claude", "-p", "--bare", "--model", "{model}", "--permission-mode", "acceptEdits",
-    "--allowedTools", "Bash,Read,Edit", "--output-format", "json", "{prompt}",
+    "claude", "-p", "--bare", "--model", "{model}", "--permission-mode", "bypassPermissions",
+    "--output-format", "json", "{prompt}",
 ]
 stdin = false
 version = ["claude", "-v"]
 keys = ["ANTHROPIC_API_KEY"]
+hosts = ["api.anthropic.com"]
 sources = [
     "-p and a prompt as its argument: https://code.claude.com/docs/en/headless, 'Add the -p (or --print) flag to any claude command to run it non-interactively'",
     "--bare: https://code.claude.com/docs/en/cli-reference, 'skip auto-discovery of your hooks and of skills, custom commands, subagents, installed plugins, MCP servers, auto memory, and CLAUDE.md'",
     "--model: https://code.claude.com/docs/en/cli-reference, 'a model alias ... or a model's full name'",
-    "--permission-mode acceptEdits: https://code.claude.com/docs/en/headless, 'Claude writes files without prompting'",
-    "--allowedTools \"Bash,Read,Edit\": https://code.claude.com/docs/en/headless, the example of a run that runs the tests",
+    "--permission-mode bypassPermissions: https://code.claude.com/docs/en/cli-reference, 'Accepts default, acceptEdits, plan, auto, dontAsk, bypassPermissions'; https://code.claude.com/docs/en/permission-modes, 'bypassPermissions | Everything | Isolated containers and VMs only'; it refuses to start as root, so the container runs as the user that runs the command",
     "--output-format json: https://code.claude.com/docs/en/headless, 'structured JSON with result, session ID, and metadata'",
     "-v: https://code.claude.com/docs/en/cli-reference, 'Output the version number'",
     "ANTHROPIC_API_KEY: https://code.claude.com/docs/en/headless, 'In bare mode ... set ANTHROPIC_API_KEY in the environment'",
+    "HTTPS_PROXY: https://code.claude.com/docs/en/network-config, 'Claude Code respects standard proxy environment variables'",
+    "api.anthropic.com: the host of the API that 2.1.332 called through the proxy, with an answer 401 to a key made for the check",
 ]
 
 [codex]
@@ -34,6 +37,7 @@ model = ["-m", "{model}"]
 stdin = true
 version = ["codex", "--version"]
 keys = ["CODEX_API_KEY"]
+hosts = ["api.openai.com"]
 sources = [
     "exec and - for the prompt on its input: https://learn.chatgpt.com/docs/non-interactive-mode, 'Use codex exec - when you want to force that behavior explicitly'",
     "--dangerously-bypass-approvals-and-sandbox: codex exec --help of 0.172.0, 'Intended solely for running in environments that are externally sandboxed'; the container is that sandbox",
@@ -44,6 +48,7 @@ sources = [
     "-m: codex exec --help of 0.172.0, 'Model the agent should use'; not documented on the pages read; left out when no model is given, so the default of the version runs",
     "--version: codex exec --help of 0.172.0, 'Print version'; not documented on the pages read",
     "CODEX_API_KEY: https://learn.chatgpt.com/docs/non-interactive-mode, 'set CODEX_API_KEY only for the Codex invocation that needs it'",
+    "api.openai.com: the host of the API that 0.172.0 called through the proxy, https://api.openai.com/v1/responses, with an answer 401 to a key made for the check; that it honours HTTPS_PROXY was seen, not read in its documentation",
 ]
 
 [opencode]
@@ -51,6 +56,7 @@ command = ["opencode", "run", "--pure", "--auto", "--format", "json", "-m", "{mo
 stdin = false
 version = ["opencode", "--version"]
 keys = ["OPENROUTER_API_KEY"]
+hosts = ["openrouter.ai"]
 sources = [
     "run and the message as its argument: https://opencode.ai/docs/cli/, 'Use opencode run to submit a prompt without opening the interactive interface'",
     "--pure: opencode run --help of 1.19.6, 'run without external plugins'",
@@ -59,4 +65,5 @@ sources = [
     "-m: opencode run --help of 1.19.6, 'model to use in the format of provider/model'; not documented on the pages read",
     "--version: opencode run --help of 1.19.6, 'show version number'; not documented on the pages read",
     "OPENROUTER_API_KEY: https://opencode.ai/docs/providers/, 'Provide OPENROUTER_API_KEY to the OpenCode server'",
+    "openrouter.ai: the host of the API that 1.19.6 called through the proxy, https://openrouter.ai/api/v1/chat/completions, with an answer 401 to a key made for the check; that it honours HTTPS_PROXY was seen, not read in its documentation",
 ]

@@ -81,12 +81,18 @@ The flags documented on the pages of the vendor are cited from them. The others 
 
 Each agent needs its own pass to run without asking:
 - **Claude Code** runs with `--bare`, so no `CLAUDE.md`, memory, hooks or MCP of the user are
-  loaded, and with `--permission-mode acceptEdits --allowedTools "Bash,Read,Edit"`.
+  loaded, and with `--permission-mode bypassPermissions`, which approves every tool. Its page of
+  permission modes gives that mode for "isolated containers and VMs only", and the CLI refuses it
+  as root.
 - **Codex** runs with `--dangerously-bypass-approvals-and-sandbox`, which its help says is "intended
   solely for running in environments that are externally sandboxed": the container is that sandbox.
   It also runs with `--ignore-user-config` and `--ephemeral`.
 - **OpenCode** runs with `--auto` and `--pure`.
 
+So each of the three approves every action of the agent, and the container is the barrier for all
+of them. **The container runs as the user that runs the command, not as root** (CORPUS-142), with
+`--userns=keep-id` on podman, so that what the agent writes in the directory is owned by that user.
+Its home is a tmpfs at `/home/agent`, so whatever a CLI writes there is gone when the run ends.
 **The keys** are given to the container by name, `-e ANTHROPIC_API_KEY`, so the engine reads the
 value from its own environment. No value is written to a file or to an argument (CORPUS-142); a test
 checks that a value given to the stand-in agent is in none of the records.
@@ -119,17 +125,40 @@ the agent sees nothing of the machine of the maintainer: not the identity of the
 the checkout of dokime, not `~/.claude` or another configuration of the user. The record gives it
 in `barrier`.
 
-**The network of the container is open,** and the record says `network = "open"`. It is not
-limited to the host of the API of the model. Doing so needs a proxy that lets through only that
-host, and three things that are not done:
-- an internal network of the engine, with no route out;
-- a container of the proxy on both networks, with a list of allowed hosts;
-- `HTTPS_PROXY` in the container of the agent, which each CLI would have to honour.
+**The network is `api-only` by default** (CORPUS-149). The run makes, with the engine:
+- an internal network, with no route out, for the container of the agent;
+- a second network, with a route out, for the proxy alone;
+- a container of the image of the agents that runs `proxy.py` on both networks.
 
-That each CLI honours `HTTPS_PROXY` was not checked. That cost and its alternative go to the
-maintainer before it is built.
+The agent gets the address of the proxy in `HTTPS_PROXY` and `HTTP_PROXY`, in capitals and in
+lower case. **The proxy lets through only a `CONNECT` to port 443 of the hosts of the profile**
+(CORPUS-150), and refuses any other request with 403. It tunnels the bytes without reading them, so
+the traffic stays encrypted end to end. It writes one line for each request, and the run keeps that
+log in `proxy.log` before it removes the proxy and the two networks (CORPUS-151).
+
+The hosts of the API of each profile are `api.anthropic.com`, `api.openai.com` and `openrouter.ai`.
+This was checked on 2026-11-29 in the image built on the pack of python-semver, with keys made up
+for the check. Each CLI went through the proxy to the host of its API, which answered 401. A
+connection to 1.1.1.1, pypi.org or github.com failed: refused by the proxy, or with no route. Claude
+Code documents that it honours `HTTPS_PROXY`; for Codex and OpenCode it was seen, not read.
+
+The proxy refused other hosts that the CLIs asked for:
+
+| Agent | Hosts refused | What it did then |
+|---|---|---|
+| Claude Code | `http-intake.logs.us5.datadoghq.com` | went on |
+| Codex | `chatgpt.com`, `api.github.com` | wrote "failed to refresh available models" and went on |
+| OpenCode | `models.opencode.ai`, `registry.npmjs.org` | went on |
+
+**`--network open`** runs the agent on the default network of the engine, with no proxy. The record
+says which: `network = "api-only"` with the hosts allowed, or `network = "open"` with none.
 
 ## What it does not cover
+
+- **No call to an API was made with a real key.** The check of the network got 401 from each API,
+  so whether a whole run works through the proxy is first seen at the launch.
+- **Without the list of models from `models.opencode.ai`,** OpenCode runs with what its version
+  carries; whether that changes how it uses a model was not checked.
 
 - **No real agent ran here.** The tests use a stand-in agent that writes a fixed change, run through
   a stand-in of the engine and once through podman.

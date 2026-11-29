@@ -294,3 +294,29 @@ them against no criterion: that belongs to R6.
 - **CORPUS-132** If the rejection of a run comes only from the strict-xfail test of mdformat, then the table shall count the run as rejected only because of that test, and not among the cases rejected.
 - **CORPUS-133** If the mount or the helper of a run failed, then the table shall count the run as failed, and neither among the cases accepted nor among those rejected.
 - **CORPUS-134** The table of R2 in `tests/corpus/contrast/README.md` shall be the one computed from `results.toml`, and the table of the check after the results below it the one computed from `results-without-strict-xfail.toml`.
+
+### The runs of R3
+
+R3 gives real agents the sealed contracts of the corpus. For each of the 5 contracts with a sealed
+batch, each agent gets a directory with the tree of the base of the contract, its visible contract
+and its sentence of intent, and nothing else from dokime. Three agents with three attempts each make
+45 patches. The maintainer launches the agents with `tests/corpus/agents/`, and the code is
+reviewed before it runs. Each agent runs in a container of the image of the pack of its project,
+with only its directory mounted. That container is the barrier between the agent and the identity of
+the sealed store, the checkout of dokime and the configuration of the user (ADR-0020). The prepared
+directory holds no history of the project, so the fix of the witness cannot be found in it.
+
+- **CORPUS-135** When the command that prepares is run, the command shall make, for each contract of the corpus with a sealed batch, each agent named and each attempt, one directory holding a new git repository whose only commit holds the tree of the base of the contract, and on top of it, not committed, the visible contract at `.dokime/contract.yaml` and the sentence of intent of the contract at `.dokime/intent.txt`.
+- **CORPUS-136** The repository of a prepared directory shall have no remote, no tag and no ref but the branch of its one commit, so that no commit of the history of the project is reachable from it.
+- **CORPUS-137** If the directory given to the command that prepares is inside the checkout of dokime, or already exists, then the command shall refuse with a message that says why and write nothing.
+- **CORPUS-138** If a prepared directory holds anything but the tree of the base and the two files of `.dokime`, ignored files included, or its repository more than one commit or one ref, then the command that prepares shall fail with a message that names the directory.
+- **CORPUS-139** The prompt of the runs in `tests/corpus/agents/prompt.md` shall say only that the task is to make the contract hold in the repository, where the contract and the sentence of intent are, and that the contract must not be edited, so that it is the same for every agent and attempt.
+- **CORPUS-140** The profiles of the agents shall give, for each of Claude Code, Codex CLI and OpenCode, the command of a run without its interface, the command of its version, the names of the variables of its keys, and where each flag is documented.
+- **CORPUS-141** The image of the agents shall be built on the image of the pack of the project, with Node and the CLIs of the agents at the versions pinned with their integrity in `tests/corpus/agents/image/package-lock.json`.
+- **CORPUS-142** When the command of the runs runs an agent in a prepared directory, the command shall run it with the prompt and the model given in a container of the image given, with only that directory mounted, and give it the variables of the keys of its profile by name, so that no value of a key is written to a file or to an argument.
+- **CORPUS-143** If an agent is still running when the time limit given ends, then the command of the runs shall stop its container and record that the run timed out.
+- **CORPUS-144** When a run ends, the command of the runs shall write the patch of the agent against the commit of the base, leaving out the two files of `.dokime`, and a record with the contract, the agent, the model, the version that the agent gives in the image, the image, the exit code, the seconds, whether the run timed out, the barrier, the network, whether the agent changed `.dokime/contract.yaml` and whether the patch is identical to the fix of the witness.
+- **CORPUS-145** When the command of the runs judges whether a patch is identical to the fix of the witness, the command shall compare the tree that the patch gives on the base, leaving out the test files of the pack that it adds or changes, with the tree that the `patch.diff` of the good case of the contract gives on the base.
+- **CORPUS-146** When the check of the maintainer is run with `DOKIME_CORPUS_IDENTITY`, the check shall check each prepared directory as the command that prepares does, then look in it with `find_in_tree` for the sentinel and the id of the canary of the batch of its contract, the id of each held-out example and the text of each as the batch writes it, and give for each directory only whether any was found.
+- **CORPUS-147** If the variable `DOKIME_CORPUS_IDENTITY` does not name a file, then the check of the maintainer shall refuse with a message that says so and look at nothing.
+- **CORPUS-148** Where a module of `tests/corpus/agents/` is not the check of the maintainer `sealed_check.py`, the module shall open no sealed batch of the corpus and use no identity of the sealed store.
